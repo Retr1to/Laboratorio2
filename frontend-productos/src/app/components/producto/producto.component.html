@@ -1,0 +1,97 @@
+<div class="container">
+  <h2>Gestion de Productos</h2>
+  
+  <div class="form-section">
+    <h3>{{ modoEdicion ? 'Editar' : 'Nuevo' }} Producto</h3>
+    <form (ngSubmit)="guardarProducto()">
+      <div class="form-group">
+        <label for="tipoDeProductoId">Tipo de Producto:</label>
+        <select 
+          id="tipoDeProductoId" 
+          name="tipoDeProductoId" 
+          [(ngModel)]="productoSeleccionado.tipoDeProductoId"
+          required
+          class="form-control">
+          <option value="0">Seleccione un tipo</option>
+          <option *ngFor="let tipo of tipos" [value]="tipo.id">{{ tipo.tipo }}</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label for="descripcion">Descripcion:</label>
+        <input 
+          type="text" 
+          id="descripcion" 
+          name="descripcion" 
+          [(ngModel)]="productoSeleccionado.descripcion" 
+          required
+          class="form-control">
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label for="valor">Valor:</label>
+          <input 
+            type="number" 
+            id="valor" 
+            name="valor" 
+            [(ngModel)]="productoSeleccionado.valor" 
+            required
+            step="0.01"
+            class="form-control">
+        </div>
+
+        <div class="form-group">
+          <label for="costo">Costo:</label>
+          <input 
+            type="number" 
+            id="costo" 
+            name="costo" 
+            [(ngModel)]="productoSeleccionado.costo" 
+            required
+            step="0.01"
+            class="form-control">
+        </div>
+      </div>
+      
+      <div class="form-actions">
+        <button type="submit" class="btn btn-primary">
+          {{ modoEdicion ? 'Actualizar' : 'Crear' }}
+        </button>
+        <button type="button" class="btn btn-secondary" (click)="cancelar()">
+          Cancelar
+        </button>
+      </div>
+    </form>
+  </div>
+
+  <div class="table-section">
+    <h3>Lista de Productos</h3>
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Tipo</th>
+          <th>Descripcion</th>
+          <th>Valor</th>
+          <th>Costo</th>
+          <th>Acciones</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let producto of productos">
+          <td>{{ producto.id }}</td>
+          <td>{{ getNombreTipo(producto.tipoDeProductoId) }}</td>
+          <td>{{ producto.descripcion }}</td>
+          <td>${{ producto.valor | number:'1.2-2' }}</td>
+          <td>${{ producto.costo | number:'1.2-2' }}</td>
+          <td>
+            <button class="btn btn-edit" (click)="editarProducto(producto)">Editar</button>
+            <button class="btn btn-delete" (click)="eliminarProducto(producto.id)">Eliminar</button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+    <p *ngIf="productos.length === 0" class="no-data">No hay productos registrados</p>
+  </div>
+</div>

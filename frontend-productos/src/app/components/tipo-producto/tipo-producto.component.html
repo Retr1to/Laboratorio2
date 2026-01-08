@@ -1,0 +1,52 @@
+<div class="container">
+  <h2>Gestion de Tipos de Producto</h2>
+  
+  <div class="form-section">
+    <h3>{{ modoEdicion ? 'Editar' : 'Nuevo' }} Tipo de Producto</h3>
+    <form (ngSubmit)="guardarTipo()">
+      <div class="form-group">
+        <label for="tipo">Tipo:</label>
+        <input 
+          type="text" 
+          id="tipo" 
+          name="tipo" 
+          [(ngModel)]="tipoSeleccionado.tipo" 
+          required
+          class="form-control">
+      </div>
+      
+      <div class="form-actions">
+        <button type="submit" class="btn btn-primary">
+          {{ modoEdicion ? 'Actualizar' : 'Crear' }}
+        </button>
+        <button type="button" class="btn btn-secondary" (click)="cancelar()">
+          Cancelar
+        </button>
+      </div>
+    </form>
+  </div>
+
+  <div class="table-section">
+    <h3>Lista de Tipos de Producto</h3>
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Tipo</th>
+          <th>Acciones</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let tipo of tipos">
+          <td>{{ tipo.id }}</td>
+          <td>{{ tipo.tipo }}</td>
+          <td>
+            <button class="btn btn-edit" (click)="editarTipo(tipo)">Editar</button>
+            <button class="btn btn-delete" (click)="eliminarTipo(tipo.id)">Eliminar</button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+    <p *ngIf="tipos.length === 0" class="no-data">No hay tipos de producto registrados</p>
+  </div>
+</div>
